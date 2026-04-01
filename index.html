@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Found - Autonomous AI Agents for Web Form Outreach</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #b8b8c0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at top, rgba(123, 47, 247, 0.15), transparent 50%);
+        }
+
+        .eyebrow {
+            color: #00d4ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff, #b8b8c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b8b8c0;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ffffff, #b8b8c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(123, 47, 247, 0.1), rgba(0, 212, 255, 0.05));
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #00d4ff;
+        }
+
+        .feature-card p {
+            color: #b8b8c0;
+            line-height: 1.7;
+        }
+
+        /* Metrics Section */
+        .metrics {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(123, 47, 247, 0.1), rgba(0, 212, 255, 0.05));
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .metric {
+            padding: 30px;
+        }
+
+        .metric-value {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            color: #b8b8c0;
+            font-size: 16px;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .process h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+
+        .process-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            color: #b8b8c0;
+            line-height: 1.8;
+        }
+
+        /* Detailed Features */
+        .detailed-features {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(123, 47, 247, 0.1));
+        }
+
+        .detailed-grid {
+            display: grid;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .detailed-item {
+            background: rgba(10, 10, 15, 0.8);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detailed-item h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .detailed-item p {
+            color: #b8b8c0;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(123, 47, 247, 0.15), rgba(0, 212, 255, 0.1));
+            padding: 50px 40px;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+        }
+
+        .pricing-tier {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #00d4ff;
+        }
+
+        .pricing-price {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pricing-period {
+            color: #b8b8c0;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 30px;
+            color: #b8b8c0;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background: rgba(10, 10, 15, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-tagline {
+            font-size: 18px;
+            color: #b8b8c0;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #b8b8c0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #00d4ff;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6a6a7a;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Lead Found</div>
+            <ul>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#conversion-data">Conversion Data</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#" class="cta-button">Launch Your AI Agent</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="eyebrow">THE NEXT EVOLUTION OF OUTREACH</div>
+            <h1>Autonomous AI Agents That Turn Web Forms Into Your #1 Sales Channel.</h1>
+            <p>Stop landing in the "Promotions" tab. Lead Found bypasses saturated email inboxes by delivering your pitch directly through website communication platforms. Our AI searches, qualifies, and submits personalized offers at scale.</p>
+            <div class="hero-buttons">
+                <a href="#" class="cta-button">Start Finding Leads</a>
+                <a href="#" class="cta-button-secondary">See the Tech in Action</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="technology" class="features">
+        <div class="container">
+            <h2 class="section-title">The Tech</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Intelligent Prospecting</h3>
+                    <p>Our neural network scans millions of business domains to identify high-intent targets based on your specific niche and service offerings.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Direct-to-Human Delivery</h3>
+                    <p>Unlike cold emails that get buried, our AI interacts with web forms, ensuring your message lands directly in the recipient's internal communication system or CRM.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Optimized Contextual Outreach</h3>
+                    <p>Lead Found doesn't just "blast." It reads the prospect's website content and tailors every submission to address their specific pain points with human-like precision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section id="conversion-data" class="metrics">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-value">98%</div>
+                    <div class="metric-label">Deliverability Rate<br>Bypass Spam Filters Entirely</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">4.5x</div>
+                    <div class="metric-label">Higher Response Rate<br>vs. Traditional Cold Email</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Autonomous Operation<br>Zero Manual Input Required</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="how-it-works" class="process">
+        <div class="container">
+            <h2>Why Web Forms Beat Inboxes Every Single Time.</h2>
+            <div class="process-content">
+                <p>Cold emailing is dying—filters are stricter, and prospect fatigue is at an all-time high. Lead Found utilizes an "Alternative Outreach Protocol." By using an AI Agent to submit through contact forms, your offer is treated as a high-priority customer inquiry rather than an unsolicited email.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Features -->
+    <section class="detailed-features">
+        <div class="container">
+            <h2 class="section-title">Built for Modern Marketing Agencies.</h2>
+            <div class="detailed-grid">
+                <div class="detailed-item">
+                    <h3>Anti-Detection Logic</h3>
+                    <p>Our agents use human-emulated typing speeds and rotating residential IPs to ensure every submission is flagged as a legitimate user interaction.</p>
+                </div>
+                <div class="detailed-item">
+                    <h3>Real-time Lead Qualification</h3>
+                    <p>The AI analyzes the site's technology stack and SEO performance before submitting, ensuring you only spend credits on leads that actually need your service.</p>
+                </div>
+                <div class="detailed-item">
+                    <h3>CRM Synchronization</h3>
+                    <p>Every successful submission and response is tracked and pushed to your existing CRM (HubSpot, Salesforce, Pipedrive) automatically.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-tier">Starter Agent</div>
+                    <div class="pricing-price">$99</div>
+                    <div class="pricing-period">/month</div>
+                    <div class="pricing-features">500 High-Intent Submissions</div>
+                    <a href="#" class="cta-button">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-tier">Growth Agent</div>
+                    <div class="pricing-price">$299</div>
+                    <div class="pricing-period">/month</div>
+                    <div class="pricing-features">2,500 Submissions + Advanced Personalization</div>
+                    <a href="#" class="cta-button">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-tier">Enterprise Scale</div>
+                    <div class="pricing-price">Custom</div>
+                    <div class="pricing-period">pricing</div>
+                    <div class="pricing-features">Unlimited AI Agents + Dedicated API Access</div>
+                    <a href="#" class="cta-button">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-tagline">Lead Found: The ultimate alternative to cold emailing.</div>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">AI Ethics</a>
+                    <a href="#">Lead Scraping API</a>
+                </div>
+                <div class="copyright">© 2024 Lead Found. Autonomous Outreach Systems.</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
